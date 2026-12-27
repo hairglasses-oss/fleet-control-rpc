@@ -4,7 +4,11 @@
 ![Stability: Preview](https://img.shields.io/badge/Stability-Preview-d97706)
 ![License: MIT](https://img.shields.io/badge/License-MIT-2563eb)
 
-A control plane that decides which machine in a small fleet may run the next long-running AI coding agent session, launches it there, and keeps a ledger of what ran. Go, ConnectRPC and gRPC, SQLite, about 49,000 lines of code (not counting generated protobuf files) and 53,000 lines of tests. The public history is short because this repository is a cleaned copy of a longer private history; see [PROVENANCE.md](PROVENANCE.md).
+A machine gets work only if it can prove it is fit: a check that cannot run counts as a no, with [a few listed exceptions](#what-i-built). This control plane decides which machine in a small fleet may run the next long-running AI coding agent session, launches it there, and keeps a ledger of what ran.
+
+On the first public commit the race-enabled test suite passed on a second host, 30 packages ok and 0 failed; release v0.1.1 was downloaded and its checksum and [build provenance](docs/release-verification.md) verified. No recorded result yet shows placement quality or time saved.
+
+The public history is short because this repository is a cleaned copy of a longer private history; see [PROVENANCE.md](PROVENANCE.md).
 
 ## The problem
 
@@ -25,6 +29,8 @@ node-2    unverified (excluded)  NEVER     never
 ```
 
 No host has sent a heartbeat or a verification receipt yet, so none is placeable. That is the intended default.
+
+Built with Go, ConnectRPC and gRPC, and SQLite: about 49,000 lines of code (not counting generated protobuf files) and 53,000 lines of tests.
 
 ## How it works
 
@@ -107,7 +113,7 @@ I designed and maintain this controller as the scheduling layer under my own mul
 
 ## How this was built
 
-Parts of this repository were written with AI coding agents; the instruction files for them are `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. The documents in `docs/` were drafted with an agent and each claim in them points at a file, a test or a command output. The organisation's AI policy asks for disclosure in the pull request, not in commit trailers, so the history has none. Run the checks in [Run it locally](#run-it-locally) yourself rather than relying on any statement here that tests pass.
+AI coding agents wrote most of the code, tests and documents in this repository under the owner's direction; their instruction files are [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md) and [GEMINI.md](GEMINI.md). On pull requests to `main` and pushes to it, [CI](.github/workflows/ci.yml) runs `go vet`, `govulncheck`, the race-enabled tests and both builds, and a [security scan](.github/workflows/security.yml) looks for secrets and vulnerable dependencies. The [pull request template](.github/PULL_REQUEST_TEMPLATE.md) asks each new pull request to name the AI tool and how much it did; commits carry no AI trailers. You can repeat the tests yourself with [Run it locally](#run-it-locally).
 
 ## Related repositories
 
