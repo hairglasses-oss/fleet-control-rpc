@@ -185,7 +185,7 @@ func Validate(s LaunchSpec) string {
 			ceiling = AgentRuntimeCeiling
 		}
 		if s.RuntimeMaxS < MinRuntimeMaxS || time.Duration(s.RuntimeMaxS)*time.Second > ceiling {
-			return fmt.Sprintf("runtime_max_s must be %d..%d for a %s", MinRuntimeMaxS, int(ceiling/time.Second), s.Kind)
+			return fmt.Sprintf("runtime_max_s must be %d..%d for kind %s", MinRuntimeMaxS, int(ceiling/time.Second), s.Kind)
 		}
 	}
 	if s.SpendBinding != nil {

@@ -10,8 +10,11 @@
 // and the registry is only read, never trusted to allow:
 //
 //   - compiled-in names: home-pc, laptop-2, laptop-1, matched against
-//     a host's hid, registry_name, ssh alias and registry aliases;
-//   - any name containing "restricted-org" (an RestrictedTenant host);
+//     a host's hid, registry_name, ssh alias and registry aliases. These are
+//     example names for a public checkout. A deployment replaces them by
+//     editing the denied map below; there is no flag or file for this list;
+//   - any name containing "restricted-org", "restricted-tenant" or
+//     "restrictedorg" (a host that belongs to a restricted organisation);
 //   - from the registry, read-only: owner_class other than personal
 //     (employer-managed, third-party-shared, missing), scope work, or "restricted-org"
 //     in receive-content-classes;
@@ -30,6 +33,9 @@ import (
 
 // denied is the compiled-in placement-exclusion list: name -> why. Names are lower case.
 //
+// The three names are examples for a public checkout; tests across the
+// controller, mesh and place packages use them as the excluded hosts.
+//
 // An earlier entry for the alias workstation-beta was removed: the alias now
 // names a fleet-standard host (studio-host-6), and the entry had hard-excluded
 // it through its registry alias. Placement on studio-host-6 still needs its
@@ -40,7 +46,7 @@ var denied = map[string]string{
 	"laptop-1": "excluded host",
 }
 
-// restrictedOrgMarker in any host name marks an RestrictedTenant host.
+// restrictedOrgMarker in any host name marks a host of a restricted organisation.
 const restrictedOrgMarker = "restricted-org"
 
 // Names returns the compiled-in excluded names, sorted.
@@ -83,7 +89,7 @@ func nameRule(name string) (code, text string, ok bool) {
 		return CodeCompiledIn, "excluded: " + n + " (" + why + ")", true
 	}
 	if strings.Contains(n, restrictedOrgMarker) || strings.Contains(n, "restricted-tenant") || strings.Contains(n, "restrictedorg") {
-		return CodeRestrictedOrg, "excluded: " + n + " (RestrictedTenant host)", true
+		return CodeRestrictedOrg, "excluded: " + n + " (restricted-organisation host)", true
 	}
 	return "", "", false
 }

@@ -4,13 +4,13 @@
 ![Stability: Preview](https://img.shields.io/badge/Stability-Preview-d97706)
 ![License: MIT](https://img.shields.io/badge/License-MIT-2563eb)
 
-A control plane that decides which machine in a small fleet may run the next long-running AI coding agent session, launches it there, and keeps a ledger of what ran. Go, ConnectRPC and gRPC, SQLite, about 49,000 lines of code and 53,000 lines of tests.
+A control plane that decides which machine in a small fleet may run the next long-running AI coding agent session, launches it there, and keeps a ledger of what ran. Go, ConnectRPC and gRPC, SQLite, about 49,000 lines of code (not counting generated protobuf files) and 53,000 lines of tests. The public history is short because this repository is a cleaned copy of a longer private history; see [PROVENANCE.md](PROVENANCE.md).
 
 ## The problem
 
 I run Claude Code, Codex and Gemini CLI sessions unattended across several Linux and macOS workstations. Each session can run for hours, holds provider quota, and competes for CPU and memory with every other session on that host. Picking a host by hand does not scale, and picking one on stale or missing data is worse: a session lands on a host that is draining, out of memory, or has not proven it is healthy, and hours of work are lost.
 
-`fleet-control-rpc` makes placement a decision the system can defend. A host is eligible only on positive, fresh evidence. Anything the controller cannot measure counts as a rejection, never a guess.
+`fleet-control-rpc` makes placement a decision the system can defend. A host is eligible only on positive, fresh evidence. Anything the controller cannot measure counts as a rejection, never a guess, with a few exceptions listed under "What I built".
 
 ## Demo
 
@@ -51,13 +51,13 @@ flowchart LR
 | Piece | What it decides |
 | --- | --- |
 | `internal/controller/place` | Which host may run a request. Pure functions of a store snapshot, a clock value and a verification receipt. A label that starts with `unknown:` satisfies no class; a missing heartbeat or a receipt that is not a fresh pass makes the host ineligible. |
-| `internal/controller/store` | Single-writer SQLite with explicit `BEGIN IMMEDIATE` transactions. Seats are leases with epochs, so a stale worker cannot release or reuse a seat it no longer holds. |
+| `internal/controller/store` | Single-writer SQLite with explicit `BEGIN IMMEDIATE` transactions. Seats are leases with a per-seat epoch counter. A launch needs a current, unexpired lease for its own placement, and an expired lease keeps its seat fenced until the host reports the unit absent (see [docs/DESIGN.md](docs/DESIGN.md)). |
 | `internal/agent` | Per-host daemon: publishes the probe report, heartbeats live units, launches placed work in systemd user scopes. It never reads a secret value; credentials arrive as references resolved only into the child environment. |
 | `internal/probe` | Read-only resource classification (CPU, memory, Linux PSI pressure, seats). Every collector reads through one interface, so the same code runs on a live host and on fixture trees in tests. |
 | `internal/controller/drain` | Tells sessions on a draining host that it stopped taking work. It only sends messages; nothing is killed or migrated. |
 | `internal/controller/ledger` | Builds the record of a finished placement. It never stores a command line, environment value or path, only identities, labels, times and numbers. |
 | `internal/mesh` | Cross-host messaging between agent sessions, plus a standard-library stdio MCP server that exposes the mesh to Claude Code and Codex. |
-| `internal/controller/api` | ConnectRPC, gRPC and JSON on one HTTP/2 listener, with origin-side Cloudflare Access JWT verification that fails closed without a matching key and audience. |
+| `internal/controller/api` | ConnectRPC, gRPC and JSON on one HTTP/2 listener, with optional origin-side Cloudflare Access JWT verification. It is off when the audience, team-domain and JWKS settings are all empty; once any is set, the settings must be complete or the controller will not start, and a request that carries a JWT or tunnel signal is refused unless the signature, audience, issuer and times check out (see [docs/threat-model.md](docs/threat-model.md)). |
 
 Safety defaults: the server exits `0` unless `FCP_MULTIHOST=1` is set, a `HALT` file refuses new placements (and an unreadable one also refuses), and `--restore-drill` boots a restored store read-only on loopback, serving only `GET` and `HEAD`.
 
@@ -84,10 +84,29 @@ FCP_MULTIHOST=1 ./bin/fleet-controller --listen 127.0.0.1:8080 --dev-whois node-
 
 I designed and maintain this controller as the scheduling layer under my own multi-host agent fleet. The parts I would point a reviewer to:
 
-- **Three-outcome checks.** Every eligibility check can pass, fail, or be unable to run, and "unable to run" denies. A probe that cannot read a value reports `unknown:` rather than a default, and placement treats that as a rejection.
-- **Leases with fencing.** Placement seats are leases with epochs in SQLite, so a worker that lost its lease cannot act on it after a restart or a network split.
+- **Three-outcome checks.** Every eligibility check can pass, fail, or be unable to run, and "unable to run" denies. A probe that cannot read a value reports `unknown:` rather than a default, and placement treats that as a rejection. There are deliberate exceptions where a missing reading does not deny: the optional per-tool canary (a host that reports a failed canary for the requested tool is refused, one that reports no canary is not; `internal/controller/place/tools.go:128-132`), the host-pressure check (a load or PSI value the agent did not report is not a rejection; `internal/controller/place/place.go:394-403`) and the optional per-host session cap (a stale session list or unknown CPU count is recorded as `sessions_unknown`, not rejected; `place.go:404-416`).
+- **Leases with fencing.** Placement seats are leases with epochs in SQLite. A placement cannot move from reserved to launching without a current lease, and an expired lease still fences its seat until the host confirms the unit is gone, so a restart or network split does not free a seat that may still be running work. The epoch is a counter recorded on each lease; no code path compares an epoch sent by a caller (`ErrEpochFenced` is returned from `internal/controller/store/placements.go:295`).
 - **No secrets in the control plane.** The controller, ledger and launch spec carry references and identities only; secret values are resolved on the target host into the child process.
 - **Tests as the spec.** The test suite is larger than the code. Probes and placement run against fixture trees and an injected clock, so the race-enabled suite runs offline with no credentials.
+
+## Reading order
+
+1. `README.md` (this file): what it is and how to run it.
+2. `docs/DESIGN.md`: problem, design, alternatives, limits.
+3. `internal/controller/model/model.go`: the types and constants (lease TTL, freshness limits, errors).
+4. `internal/controller/place/place.go`: the eligibility checks and ranking, as pure functions.
+5. `internal/controller/store/leases.go`: seats, leases, epochs, renewal and expiry.
+6. `internal/controller/store/placements.go`: placement states and the launch lease check.
+7. `internal/controller/exclude/exclude.go`: the compiled-in placement exclusion.
+8. `internal/controller/api/api.go`: the request handler, identity and authorisation.
+9. `internal/controller/api/outage_replay_test.go`: a controller outage and restart, end to end.
+10. `docs/failure-modes.md`: each fault, what happens, which test shows it.
+11. `docs/threat-model.md`: actors, trust boundaries, what is not covered.
+12. `docs/RUNBOOK.md`: start, stop, back up, restore, and what to check when a placement is refused.
+
+## How this was built
+
+Parts of this repository were written with AI coding agents; the instruction files for them are `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. The documents in `docs/` were drafted with an agent and each claim in them points at a file, a test or a command output. The organisation's AI policy asks for disclosure in the pull request, not in commit trailers, so the history has none. Run the checks in [Run it locally](#run-it-locally) yourself rather than relying on any statement here that tests pass.
 
 ## Related repositories
 
@@ -108,6 +127,16 @@ I designed and maintain this controller as the scheduling layer under my own mul
 ### More commands
 
 Run `go vet ./... < /dev/null` alongside the race-enabled tests in [Run it locally](#run-it-locally).
+
+### Benchmarks
+
+Benchmarks cover the placement check and ranking (`internal/controller/place/place_bench_test.go`) and the lease paths (`internal/controller/store/leases_bench_test.go`). Run them with:
+
+```sh
+go test -run '^$' -bench . -benchtime=1x ./internal/controller/place/ ./internal/controller/store/ < /dev/null
+```
+
+`-benchtime=1x` only proves they run. No figures are published here yet: the only longer run so far was on a host under heavy load, and a single noisy run is not a number worth quoting. Use `-benchtime=2s -count=5` on a quiet machine and compare runs with `benchstat`.
 
 Without `FCP_MULTIHOST=1` the controller exits `0` and serves nothing:
 
@@ -149,7 +178,7 @@ For a consumer review, enroll the native check below. On Linux run `python3 -I -
 | Component | Flag / Env | Description | Default |
 |---|---|---|---|
 | `fleet-controller` | `FCP_MULTIHOST=1` | Required safety gate to enable serving | disabled (exits `0`) |
-| `fleet-controller` | `--cf-access-aud` / `FCP_CF_ACCESS_AUD` | Allowed Access JWT audience tags | empty |
+| `fleet-controller` | `--cf-access-aud` / `FCP_CF_ACCESS_AUD` | Allowed Access JWT audience tags. With this, the team domain and the JWKS URL all empty, Access verification is off | empty (off) |
 | `fleet-controller` | `--cf-access-team-domain` / `FCP_CF_ACCESS_TEAM_DOMAIN` | Access team domain (e.g. `example.cloudflareaccess.com`) | empty |
 | `fleet-controller` | `--cf-access-tunnel-hosts` / `FCP_CF_ACCESS_TUNNEL_HOSTS` | Gated edge hostnames | `rpc.example.com` |
 | mesh (`fleet-controller`, mesh tools) | `FLEET_EXCLUDED_HOST_PREFIXES` | Extra host-name prefixes the mesh never routes to or probes, comma or space separated; merged with the built-in generic list | built-in list only (the controller warns at start) |

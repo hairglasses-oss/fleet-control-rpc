@@ -29,8 +29,8 @@ func TestRuntimeMaxS(t *testing.T) {
 		n    int
 		want string
 	}{
-		{KindAgent, 59, "60..259200 for a agent"},
-		{KindAgent, 259201, "60..259200 for a agent"},
+		{KindAgent, 59, "60..259200 for kind agent"},
+		{KindAgent, 259201, "60..259200 for kind agent"},
 		{KindJob, 59, "60..45000"},
 		{KindJob, 45001, "60..45000"},
 		{KindJob, -1, "60..45000"},

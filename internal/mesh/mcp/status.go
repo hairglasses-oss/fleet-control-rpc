@@ -31,7 +31,7 @@ const statusProbeTimeout = 5 * time.Second
 type RelayRow struct {
 	Host string `json:"host"`
 	Addr string `json:"addr,omitempty"`
-	// Skipped is set for a host the placement-exclusion exclusion refuses; nothing was sent.
+	// Skipped is set for a host the placement exclusion refuses; nothing was sent.
 	Skipped string `json:"skipped,omitempty"`
 	// Reachable: /healthz answered 200 with a healthz document.
 	Reachable bool `json:"reachable"`
