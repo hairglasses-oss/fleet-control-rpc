@@ -243,6 +243,24 @@ func (r *rig) doHeaders(method, path, remoteAddr string, headers map[string]stri
 	return w
 }
 
+// TestAccessOffDoesNotReadJWT pins what "disabled" means: with no verifier a
+// Cf-Access-Jwt-Assertion header is never examined and the caller keeps the
+// identity of its tailnet node. With a verifier, the same request is refused.
+func TestAccessOffDoesNotReadJWT(t *testing.T) {
+	jwks := newTestJWKSServer(t, newRSATestKey(t, "kid-rsa-1"))
+	r, _ := accessRig(t, jwks.srv.URL)
+	hdrs := map[string]string{"Host": "rpc.example.com", "Cf-Access-Jwt-Assertion": "not.a.jwt"}
+
+	if w := r.doHeaders("GET", "/v1/hosts", "198.51.100.10:41000", hdrs, nil); w.Code != http.StatusUnauthorized {
+		t.Fatalf("verifier on, bad JWT: %d %q, want 401", w.Code, w.Body.String())
+	}
+	r.srv.Access = nil
+	r.h = r.srv.Handler()
+	if w := r.doHeaders("GET", "/v1/hosts", "198.51.100.10:41000", hdrs, nil); w.Code != http.StatusOK {
+		t.Fatalf("verifier off, bad JWT: %d %q, want 200 under the node identity", w.Code, w.Body.String())
+	}
+}
+
 func TestAccessVerifiesTunnelJWTAndPreservesDirectTailnet(t *testing.T) {
 	rsaKey := newRSATestKey(t, "kid-rsa-1")
 	ecKey := newECTestKey(t, "kid-ec-1")
