@@ -4,13 +4,13 @@
 ![Stability: Preview](https://img.shields.io/badge/Stability-Preview-d97706)
 ![License: MIT](https://img.shields.io/badge/License-MIT-2563eb)
 
-A control plane that decides which machine in a small fleet may run the next long-running AI coding agent session, launches it there, and keeps a ledger of what ran. Go, ConnectRPC and gRPC, SQLite, about 49,000 lines of code and 53,000 lines of tests.
+A control plane that decides which machine in a small fleet may run the next long-running AI coding agent session, launches it there, and keeps a ledger of what ran. Go, ConnectRPC and gRPC, SQLite, about 49,000 lines of code (not counting generated protobuf files) and 53,000 lines of tests. The public history is short because this repository is a cleaned copy of a longer private history; see [PROVENANCE.md](PROVENANCE.md).
 
 ## The problem
 
 I run Claude Code, Codex and Gemini CLI sessions unattended across several Linux and macOS workstations. Each session can run for hours, holds provider quota, and competes for CPU and memory with every other session on that host. Picking a host by hand does not scale, and picking one on stale or missing data is worse: a session lands on a host that is draining, out of memory, or has not proven it is healthy, and hours of work are lost.
 
-`fleet-control-rpc` makes placement a decision the system can defend. A host is eligible only on positive, fresh evidence. Anything the controller cannot measure counts as a rejection, never a guess.
+`fleet-control-rpc` makes placement a decision the system can defend. A host is eligible only on positive, fresh evidence. Anything the controller cannot measure counts as a rejection, never a guess, with one exception noted under "What I built".
 
 ## Demo
 
@@ -84,7 +84,7 @@ FCP_MULTIHOST=1 ./bin/fleet-controller --listen 127.0.0.1:8080 --dev-whois node-
 
 I designed and maintain this controller as the scheduling layer under my own multi-host agent fleet. The parts I would point a reviewer to:
 
-- **Three-outcome checks.** Every eligibility check can pass, fail, or be unable to run, and "unable to run" denies. A probe that cannot read a value reports `unknown:` rather than a default, and placement treats that as a rejection.
+- **Three-outcome checks.** Every eligibility check can pass, fail, or be unable to run, and "unable to run" denies. A probe that cannot read a value reports `unknown:` rather than a default, and placement treats that as a rejection. There is one deliberate exception: the optional per-tool canary. A host that reports a failed canary for the requested tool is refused, but a host that reports no canary is not refused for that reason (`internal/controller/place/tools.go:128-132`).
 - **Leases with fencing.** Placement seats are leases with epochs in SQLite, so a worker that lost its lease cannot act on it after a restart or a network split.
 - **No secrets in the control plane.** The controller, ledger and launch spec carry references and identities only; secret values are resolved on the target host into the child process.
 - **Tests as the spec.** The test suite is larger than the code. Probes and placement run against fixture trees and an injected clock, so the race-enabled suite runs offline with no credentials.
