@@ -21,7 +21,7 @@ const excludedHosts = `{"schema":"fleet.hosts.v1","hosts":[
  {"excluded":false,"hid":"node-2","registry_name":"studio-host-2","magicdns":"studio-host-2.example.invalid","tailnet_ip":"fd7a:115c:a1e0::69"},
  {"excluded":true,"excluded_reason":"excluded: workstation-beta (excluded host)","hid":"node-6","registry_name":"studio-host-6","magicdns":"workstation-beta.example.invalid","tailnet_ip":"fd7a:115c:a1e0::108"},
  {"excluded":true,"excluded_reason":"excluded: laptop-1","hid":"laptop-1","registry_name":"workstation-laptop-1","tailnet_ip":"fd7a:115c:a1e0::5"},
- {"excluded":true,"excluded_reason":"excluded: restricted-org-box (RestrictedTenant host)","hid":"node-8","registry_name":"restricted-org-box","tailnet_ip":"fd7a:115c:a1e0::86"}]}`
+ {"excluded":true,"excluded_reason":"excluded: restricted-org-box (restricted-organisation host)","hid":"node-8","registry_name":"restricted-org-box","tailnet_ip":"fd7a:115c:a1e0::86"}]}`
 
 // Rows the compiled-in rules do not name: only the controller's registry verdict
 // (or its absence) decides them.
@@ -107,8 +107,8 @@ func TestResolveRefusesM02ExcludedPeers(t *testing.T) {
 		{"node-6", "excluded: workstation-beta"},        // known only by its MagicDNS label
 		{"studio-host-6", "excluded: workstation-beta"}, // same host by registry_name
 		{"laptop-1", "excluded: laptop-1"},              // by hid
-		{"restricted-org-box", "excluded: restricted-org-box (RestrictedTenant host)"},
-		{"node-8", "excluded: restricted-org-box (RestrictedTenant host)"},
+		{"restricted-org-box", "excluded: restricted-org-box (restricted-organisation host)"},
+		{"node-8", "excluded: restricted-org-box (restricted-organisation host)"},
 	}
 	for _, c := range cases {
 		for _, call := range []string{"Resolve", "Canonical"} {
@@ -151,7 +151,7 @@ func TestForwardRefusesExcludedPeerBeforePosting(t *testing.T) {
 	}
 }
 
-// An placement-exclusion refusal on the relay's own forward path (replies) is logged under the
+// A placement-exclusion refusal on the relay's own forward path (replies) is logged under the
 // deliver event with verdict=refused_excluded, so Loki's
 // {job="fleet-mesh"} | json | event="deliver" query shows it.
 func TestForwardLogsRefusedExcluded(t *testing.T) {

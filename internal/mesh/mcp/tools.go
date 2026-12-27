@@ -143,7 +143,7 @@ func (m *Mesh) peer(ctx context.Context, host string) (canon, addr string, err e
 	return canon, addr, err
 }
 
-// RefusalLine renders an placement-exclusion refusal in the relay unit's own deliver-line shape
+// RefusalLine renders a placement-exclusion refusal in the relay unit's own deliver-line shape
 // (slog JSON: time, level WARN, msg and event "deliver", verdict
 // "refused_excluded"), so one Loki query covers the relay journal and the
 // short-lived send/MCP processes. via names the process that refused.

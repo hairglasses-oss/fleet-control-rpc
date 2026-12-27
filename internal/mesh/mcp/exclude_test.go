@@ -11,7 +11,7 @@ import (
 )
 
 // Peer is what fleet_send_message, fleet_handoff, fleet_list_agents and
-// `fleet-mesh send` resolve through: an placement-exclusion excluded host is refused even when
+// `fleet-mesh send` resolve through: a host under the placement exclusion is refused even when
 // it is a config peers key, which bypasses the controller lookup.
 func TestPeerRefusesM02ExcludedHosts(t *testing.T) {
 	fcp := fakeHosts(t,
