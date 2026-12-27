@@ -104,6 +104,10 @@ I designed and maintain this controller as the scheduling layer under my own mul
 11. `docs/threat-model.md`: actors, trust boundaries, what is not covered.
 12. `docs/RUNBOOK.md`: start, stop, back up, restore, and what to check when a placement is refused.
 
+## How this was built
+
+Parts of this repository were written with AI coding agents; the instruction files for them are `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. The documents in `docs/` were drafted with an agent and each claim in them points at a file, a test or a command output. The organisation's AI policy asks for disclosure in the pull request, not in commit trailers, so the history has none. Run the checks in [Run it locally](#run-it-locally) yourself rather than relying on any statement here that tests pass.
+
 ## Related repositories
 
 - [agent-eval-bench](https://github.com/hairglasses-oss/agent-eval-bench): scores a change to an agent harness against a fixed task set, with exact paired statistics and red controls that fail closed.
@@ -123,6 +127,23 @@ I designed and maintain this controller as the scheduling layer under my own mul
 ### More commands
 
 Run `go vet ./... < /dev/null` alongside the race-enabled tests in [Run it locally](#run-it-locally).
+
+### Benchmarks
+
+Benchmarks cover the placement check and ranking (`internal/controller/place/place_bench_test.go`) and the lease paths (`internal/controller/store/leases_bench_test.go`). Run them with:
+
+```sh
+go test -run '^$' -bench . -benchtime=1x ./internal/controller/place/ ./internal/controller/store/ < /dev/null
+```
+
+`-benchtime=1x` only proves they run. One longer run on one host, with Go 1.27.5 on linux/amd64 and an AMD Ryzen AI Max+ 395 CPU, using `-bench '^(BenchmarkEligibleLimited|BenchmarkRenew)$' -benchtime=2s`:
+
+| Benchmark | Result |
+| --- | --- |
+| `BenchmarkEligibleLimited` (all checks for one eligible host) | 911 ns/op |
+| `BenchmarkRenew` (one heartbeat renewing one lease, one SQLite transaction on a temp-dir file) | 229,565 ns/op |
+
+The host was under heavy load while these ran (load average about 52 on 32 logical CPUs), and each figure is a single run with no repeat, so treat them as an order of magnitude and not a stable number.
 
 Without `FCP_MULTIHOST=1` the controller exits `0` and serves nothing:
 
