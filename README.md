@@ -89,6 +89,21 @@ I designed and maintain this controller as the scheduling layer under my own mul
 - **No secrets in the control plane.** The controller, ledger and launch spec carry references and identities only; secret values are resolved on the target host into the child process.
 - **Tests as the spec.** The test suite is larger than the code. Probes and placement run against fixture trees and an injected clock, so the race-enabled suite runs offline with no credentials.
 
+## Reading order
+
+1. `README.md` (this file): what it is and how to run it.
+2. `docs/DESIGN.md`: problem, design, alternatives, limits.
+3. `internal/controller/model/model.go`: the types and constants (lease TTL, freshness limits, errors).
+4. `internal/controller/place/place.go`: the eligibility checks and ranking, as pure functions.
+5. `internal/controller/store/leases.go`: seats, leases, epochs, renewal and expiry.
+6. `internal/controller/store/placements.go`: placement states and the launch lease check.
+7. `internal/controller/exclude/exclude.go`: the compiled-in placement exclusion.
+8. `internal/controller/api/api.go`: the request handler, identity and authorisation.
+9. `internal/controller/api/outage_replay_test.go`: a controller outage and restart, end to end.
+10. `docs/failure-modes.md`: each fault, what happens, which test shows it.
+11. `docs/threat-model.md`: actors, trust boundaries, what is not covered.
+12. `docs/RUNBOOK.md`: start, stop, back up, restore, and what to check when a placement is refused.
+
 ## Related repositories
 
 - [agent-eval-bench](https://github.com/hairglasses-oss/agent-eval-bench): scores a change to an agent harness against a fixed task set, with exact paired statistics and red controls that fail closed.
