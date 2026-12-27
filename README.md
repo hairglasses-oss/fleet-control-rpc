@@ -89,6 +89,13 @@ I designed and maintain this controller as the scheduling layer under my own mul
 - **No secrets in the control plane.** The controller, ledger and launch spec carry references and identities only; secret values are resolved on the target host into the child process.
 - **Tests as the spec.** The test suite is larger than the code. Probes and placement run against fixture trees and an injected clock, so the race-enabled suite runs offline with no credentials.
 
+## Related repositories
+
+- [agent-eval-bench](https://github.com/hairglasses-oss/agent-eval-bench): scores a change to an agent harness against a fixed task set, with exact paired statistics and red controls that fail closed.
+- [agent-sdk-harness](https://github.com/hairglasses-oss/agent-sdk-harness): a small planner, workers and reviewer harness on the Claude Agent SDK, with a default-deny tool gate and a budget guard.
+- [agent-resilience-go](https://github.com/hairglasses-oss/agent-resilience-go): circuit breakers, cancellable retries and coordinated service shutdown in Go.
+- [agent-latency-go](https://github.com/hairglasses-oss/agent-latency-go): concurrent bounded latency windows in Go.
+
 ## Reference
 
 ### Features
