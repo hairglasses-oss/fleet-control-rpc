@@ -1,0 +1,19 @@
+name: Feature request
+description: Propose a ConnectRPC verb, scheduling constraint, or CLI enhancement
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the requested RPC method, policy guard, or fcp verb.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation and fail-closed safety invariant
+      description: Explain how fail-closed Access JWT, whois, and host placement exclusions remain preserved.
+    validations:
+      required: true

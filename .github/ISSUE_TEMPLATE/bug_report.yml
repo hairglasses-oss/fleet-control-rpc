@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a bug in fleet-controller, fcp, or ConnectRPC/Access verification
+title: "[bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the controller, RPC, or CLI issue.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Include commands run with flags and Go version.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to observe?
+    validations:
+      required: true

@@ -1,0 +1,16 @@
+{
+	"pid": 4242,
+	"name": "fixture-worker",
+	"nameSource": "user",
+	"kind": "interactive",
+	"entrypoint": "cli",
+	"status": "idle",
+	"sessionId": "00000000-0000-4000-8000-000000004242",
+	"cwd": "/work/fixture",
+	"tmux": "fixture:@1.%1",
+	"procStart": "12345",
+	"peerProtocol": 1,
+	"peerFeatures": ["notify_idle"],
+	"spare": false,
+	"parkedJobId": null
+}

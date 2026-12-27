@@ -1,0 +1,26 @@
+# Build and test artifacts
+bin/
+dist/
+coverage.out
+coverage.txt
+*.test
+*.sqlite
+*.sqlite-*
+
+# Local runtime state and secrets
+*.local.json
+*.local.yaml
+*.age
+*.sealed.yaml
+secrets.cfg
+/registry/hosts.yaml
+/services/fleet-services.json
+/evidence/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/

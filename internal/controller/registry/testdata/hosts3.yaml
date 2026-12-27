@@ -1,0 +1,18 @@
+version: 1
+hosts:
+  - hid: node-1
+    registry_name: studio-host
+    aliases: [studio-host]
+    ips: []
+    platform: Linux
+    ssh: node-1
+    window: {idle_logout_minutes: null}
+  - hid: node-2
+    registry_name: studio-host-2
+    platform: Linux
+    ssh: node-2
+    extra_unknown_key: [1, 2]
+  - hid: laptop-1
+    registry_name: laptop-1
+    platform: Darwin
+    ssh: laptop-1

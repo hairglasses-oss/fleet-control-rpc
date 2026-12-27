@@ -1,0 +1,110 @@
+{
+  "Version": "1.102.3",
+  "BackendState": "Running",
+  "Self": {
+    "ID": "n0",
+    "PublicKey": "nodekey:REDACTED",
+    "HostName": "studio-host",
+    "DNSName": "studio-host.example.invalid.",
+    "OS": "linux",
+    "UserID": 0,
+    "TailscaleIPs": [
+      "192.0.2.10",
+      "fd7a:115c:a1e0::1"
+    ],
+    "Tags": null,
+    "Online": true,
+    "Relay": "sfo",
+    "CurAddr": "",
+    "PeerRelay": "",
+    "Active": false,
+    "CapMap": null
+  },
+  "MagicDNSSuffix": "example.invalid",
+  "CurrentTailnet": {
+    "MagicDNSSuffix": "example.invalid",
+    "MagicDNSEnabled": true
+  },
+  "Peer": {
+    "nodekey:REDACTED-studio-host-2": {
+      "ID": "n",
+      "PublicKey": "nodekey:REDACTED",
+      "HostName": "studio-host-2",
+      "DNSName": "studio-host-2.example.invalid.",
+      "OS": "linux",
+      "UserID": 0,
+      "TailscaleIPs": [
+        "198.51.100.69",
+        "fd7a:115c:a1e0::2"
+      ],
+      "Tags": null,
+      "Online": true,
+      "Relay": "sfo",
+      "CurAddr": "203.0.113.10:53834",
+      "PeerRelay": "",
+      "Active": true,
+      "LastHandshake": "2026-11-07T17:28:56.566442399-08:00",
+      "LastSeen": "2026-11-06T23:10:00.1Z"
+    },
+    "nodekey:REDACTED-studio-host-4": {
+      "ID": "n",
+      "PublicKey": "nodekey:REDACTED",
+      "HostName": "studio-host-4",
+      "DNSName": "studio-host-4.example.invalid.",
+      "OS": "linux",
+      "UserID": 0,
+      "TailscaleIPs": [
+        "198.51.100.96",
+        "fd7a:115c:a1e0::3"
+      ],
+      "Tags": null,
+      "Online": true,
+      "Relay": "sfo",
+      "CurAddr": "203.0.113.10:26510",
+      "PeerRelay": "",
+      "Active": true,
+      "LastHandshake": "2026-11-07T17:29:14.385995384-08:00",
+      "LastSeen": "2026-11-06T15:14:34.046169506-08:00"
+    },
+    "nodekey:REDACTED-workstation-alpha": {
+      "ID": "n",
+      "PublicKey": "nodekey:REDACTED",
+      "HostName": "workstation-alpha",
+      "DNSName": "workstation-alpha.example.invalid.",
+      "OS": "linux",
+      "UserID": 0,
+      "TailscaleIPs": [
+        "198.51.100.119",
+        "fd7a:115c:a1e0::4"
+      ],
+      "Tags": null,
+      "Online": true,
+      "Relay": "sfo",
+      "CurAddr": "203.0.113.10:29553",
+      "PeerRelay": "",
+      "Active": true,
+      "LastHandshake": "2026-11-07T17:27:45.381077256-08:00",
+      "LastSeen": "2026-11-06T23:10:00.1Z"
+    },
+    "nodekey:REDACTED-studio-host-3": {
+      "ID": "n",
+      "PublicKey": "nodekey:REDACTED",
+      "HostName": "studio-host-3",
+      "DNSName": "studio-host-3.example.invalid.",
+      "OS": "linux",
+      "UserID": 0,
+      "TailscaleIPs": [
+        "198.51.100.97",
+        "fd7a:115c:a1e0::5"
+      ],
+      "Tags": null,
+      "Online": true,
+      "Relay": "sfo",
+      "CurAddr": "203.0.113.10:22180",
+      "PeerRelay": "",
+      "Active": true,
+      "LastHandshake": "2026-11-07T17:27:41.802193784-08:00",
+      "LastSeen": "2026-11-07T03:40:00.1Z"
+    }
+  }
+}

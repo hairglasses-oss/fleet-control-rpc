@@ -1,0 +1,15 @@
+Id=sleep.target
+LoadState=masked
+UnitFileState=masked
+
+Id=suspend.target
+LoadState=masked
+UnitFileState=masked
+
+Id=hibernate.target
+LoadState=masked
+UnitFileState=masked
+
+Id=hybrid-sleep.target
+LoadState=masked
+UnitFileState=masked

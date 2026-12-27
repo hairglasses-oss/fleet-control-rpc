@@ -1,0 +1,6 @@
+/dev/mapper/root / btrfs rw,noatime,compress=zstd:1,ssd,discard=async,space_cache=v2,subvolid=256,subvol=/@ 0 0
+/dev/mapper/root /home btrfs rw,noatime,compress=zstd:1,ssd,discard=async,space_cache=v2,subvolid=257,subvol=/@home 0 0
+/dev/mapper/root /data btrfs rw,noatime,compress=zstd:1,ssd,discard=async,space_cache=v2,subvolid=260,subvol=/@data 0 0
+/dev/mapper/root /data/cache btrfs rw,noatime,compress=zstd:1,ssd,discard=async,space_cache=v2,subvolid=261,subvol=/@cache 0 0
+JuiceFS:fleet /shared fuse.juicefs rw,nosuid,nodev,relatime,user_id=0,group_id=0,default_permissions,allow_other 0 0
+unraid.example.invalid:/mnt/user/archive /mnt/nas nfs4 rw,relatime,vers=4.2,soft,timeo=30 0 0

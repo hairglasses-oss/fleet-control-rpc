@@ -1,0 +1,350 @@
+{
+   "filesystems": [
+      {
+         "target": "/",
+         "fstype": "ext4",
+         "source": "/dev/nvme0n1p2",
+         "options": "rw,relatime",
+         "children": [
+            {
+               "target": "/dev",
+               "fstype": "devtmpfs",
+               "source": "devtmpfs",
+               "options": "rw,nosuid,size=16384000k,nr_inodes=4096000,mode=755,inode64",
+               "children": [
+                  {
+                     "target": "/dev/shm",
+                     "fstype": "tmpfs",
+                     "source": "tmpfs",
+                     "options": "rw,nosuid,nodev,inode64"
+                  },
+                  {
+                     "target": "/dev/pts",
+                     "fstype": "devpts",
+                     "source": "devpts",
+                     "options": "rw,nosuid,noexec,relatime,gid=5,mode=600,ptmxmode=000"
+                  },
+                  {
+                     "target": "/dev/mqueue",
+                     "fstype": "mqueue",
+                     "source": "mqueue",
+                     "options": "rw,nosuid,nodev,noexec,relatime"
+                  },
+                  {
+                     "target": "/dev/hugepages",
+                     "fstype": "hugetlbfs",
+                     "source": "hugetlbfs",
+                     "options": "rw,nosuid,nodev,relatime,pagesize=2M"
+                  }
+               ]
+            },
+            {
+               "target": "/sys",
+               "fstype": "sysfs",
+               "source": "sysfs",
+               "options": "rw,nosuid,nodev,noexec,relatime",
+               "children": [
+                  {
+                     "target": "/sys/kernel/security",
+                     "fstype": "securityfs",
+                     "source": "securityfs",
+                     "options": "rw,nosuid,nodev,noexec,relatime"
+                  },
+                  {
+                     "target": "/sys/fs/cgroup",
+                     "fstype": "cgroup2",
+                     "source": "cgroup2",
+                     "options": "rw,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot"
+                  },
+                  {
+                     "target": "/sys/fs/pstore",
+                     "fstype": "pstore",
+                     "source": "none",
+                     "options": "rw,nosuid,nodev,noexec,relatime"
+                  },
+                  {
+                     "target": "/sys/firmware/efi/efivars",
+                     "fstype": "efivarfs",
+                     "source": "efivarfs",
+                     "options": "rw,nosuid,nodev,noexec,relatime"
+                  },
+                  {
+                     "target": "/sys/fs/bpf",
+                     "fstype": "bpf",
+                     "source": "bpf",
+                     "options": "rw,nosuid,nodev,noexec,relatime,mode=700"
+                  },
+                  {
+                     "target": "/sys/kernel/debug",
+                     "fstype": "debugfs",
+                     "source": "debugfs",
+                     "options": "rw,nosuid,nodev,noexec,relatime"
+                  },
+                  {
+                     "target": "/sys/kernel/tracing",
+                     "fstype": "tracefs",
+                     "source": "tracefs",
+                     "options": "rw,nosuid,nodev,noexec,relatime"
+                  },
+                  {
+                     "target": "/sys/kernel/config",
+                     "fstype": "configfs",
+                     "source": "configfs",
+                     "options": "rw,nosuid,nodev,noexec,relatime"
+                  },
+                  {
+                     "target": "/sys/fs/fuse/connections",
+                     "fstype": "fusectl",
+                     "source": "fusectl",
+                     "options": "rw,nosuid,nodev,noexec,relatime"
+                  }
+               ]
+            },
+            {
+               "target": "/proc",
+               "fstype": "proc",
+               "source": "proc",
+               "options": "rw,nosuid,nodev,noexec,relatime",
+               "children": [
+                  {
+                     "target": "/proc/sys/fs/binfmt_misc",
+                     "fstype": "autofs",
+                     "source": "systemd-1",
+                     "options": "rw,relatime,fd=30,pgrp=1,timeout=0,minproto=5,maxproto=5,direct,pipe_ino=12345"
+                  },
+                  {
+                     "target": "/proc/sys/fs/binfmt_misc",
+                     "fstype": "binfmt_misc",
+                     "source": "binfmt_misc",
+                     "options": "rw,nosuid,nodev,noexec,relatime"
+                  }
+               ]
+            },
+            {
+               "target": "/run",
+               "fstype": "tmpfs",
+               "source": "tmpfs",
+               "options": "rw,nosuid,nodev,size=6553600k,nr_inodes=819200,mode=755,inode64",
+               "children": [
+                  {
+                     "target": "/run/user/1000",
+                     "fstype": "tmpfs",
+                     "source": "tmpfs",
+                     "options": "rw,nosuid,nodev,relatime,size=3276800k,nr_inodes=819200,mode=700,uid=1000,gid=1000,inode64",
+                     "children": [
+                        {
+                           "target": "/run/user/1000/doc",
+                           "fstype": "fuse.portal",
+                           "source": "portal",
+                           "options": "rw,nosuid,nodev,relatime,user_id=1000,group_id=1000"
+                        },
+                        {
+                           "target": "/run/user/1000/gvfs",
+                           "fstype": "fuse.gvfsd-fuse",
+                           "source": "gvfsd-fuse",
+                           "options": "rw,nosuid,nodev,relatime,user_id=1000,group_id=1000"
+                        }
+                     ]
+                  },
+                  {
+                     "target": "/run/user/1001",
+                     "fstype": "tmpfs",
+                     "source": "tmpfs",
+                     "options": "rw,nosuid,nodev,relatime,size=3276800k,nr_inodes=819200,mode=700,uid=1001,gid=1001,inode64",
+                     "children": [
+                        {
+                           "target": "/run/user/1001/gvfs",
+                           "fstype": "fuse.gvfsd-fuse",
+                           "source": "gvfsd-fuse",
+                           "options": "rw,nosuid,nodev,relatime,user_id=1001,group_id=1001"
+                        }
+                     ]
+                  },
+                  {
+                     "target": "/run/netns/cni-00000000-0000-4000-8000-000000000001",
+                     "fstype": "nsfs",
+                     "source": "nsfs",
+                     "options": "rw"
+                  },
+                  {
+                     "target": "/run/containerd/io.containerd.grpc.v1.cri/sandboxes/0000000000000000000000000000000000000000000000000000000000000000/shm",
+                     "fstype": "tmpfs",
+                     "source": "shm",
+                     "options": "rw,nosuid,nodev,noexec,relatime,size=65536k,inode64"
+                  },
+                  {
+                     "target": "/run/containerd/io.containerd.runtime.v2.task/ns-a/0000000000000000000000000000000000000000000000000000000000000000/rootfs",
+                     "fstype": "overlay",
+                     "source": "overlay",
+                     "options": "rw,relatime,lowerdir=/var/lib/containerd/snapshots/1/fs,upperdir=/var/lib/containerd/snapshots/3/fs,workdir=/var/lib/containerd/snapshots/3/work"
+                  },
+                  {
+                     "target": "/run/netns/cni-00000000-0000-4000-8000-000000000002",
+                     "fstype": "nsfs",
+                     "source": "nsfs",
+                     "options": "rw"
+                  },
+                  {
+                     "target": "/run/containerd/io.containerd.grpc.v1.cri/sandboxes/0000000000000000000000000000000000000000000000000000000000000000/shm",
+                     "fstype": "tmpfs",
+                     "source": "shm",
+                     "options": "rw,nosuid,nodev,noexec,relatime,size=65536k,inode64"
+                  },
+                  {
+                     "target": "/run/containerd/io.containerd.runtime.v2.task/ns-a/0000000000000000000000000000000000000000000000000000000000000000/rootfs",
+                     "fstype": "overlay",
+                     "source": "overlay",
+                     "options": "rw,relatime,lowerdir=/var/lib/containerd/snapshots/1/fs,upperdir=/var/lib/containerd/snapshots/4/fs,workdir=/var/lib/containerd/snapshots/4/work"
+                  },
+                  {
+                     "target": "/run/netns/cni-00000000-0000-4000-8000-000000000003",
+                     "fstype": "nsfs",
+                     "source": "nsfs",
+                     "options": "rw"
+                  },
+                  {
+                     "target": "/run/containerd/io.containerd.grpc.v1.cri/sandboxes/0000000000000000000000000000000000000000000000000000000000000000/shm",
+                     "fstype": "tmpfs",
+                     "source": "shm",
+                     "options": "rw,nosuid,nodev,noexec,relatime,size=65536k,inode64"
+                  },
+                  {
+                     "target": "/run/containerd/io.containerd.runtime.v2.task/ns-a/0000000000000000000000000000000000000000000000000000000000000000/rootfs",
+                     "fstype": "overlay",
+                     "source": "overlay",
+                     "options": "rw,relatime,lowerdir=/var/lib/containerd/snapshots/1/fs,upperdir=/var/lib/containerd/snapshots/5/fs,workdir=/var/lib/containerd/snapshots/5/work"
+                  }
+               ]
+            },
+            {
+               "target": "/tmp",
+               "fstype": "tmpfs",
+               "source": "tmpfs",
+               "options": "rw,nosuid,nodev,size=16384000k,nr_inodes=1048576,inode64"
+            },
+            {
+               "target": "/boot/efi",
+               "fstype": "vfat",
+               "source": "/dev/nvme0n1p1",
+               "options": "rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,errors=remount-ro"
+            },
+            {
+               "target": "/mnt/archive",
+               "fstype": "btrfs",
+               "source": "/dev/nvme1n1p1",
+               "options": "rw,relatime,ssd,space_cache=v2,subvolid=5,subvol=/"
+            },
+            {
+               "target": "/mnt/scratch",
+               "fstype": "btrfs",
+               "source": "/dev/nvme2n1p1",
+               "options": "rw,relatime,ssd,space_cache=v2,subvolid=256,subvol=/@scratch"
+            },
+            {
+               "target": "/mnt/ntfs-a",
+               "fstype": "ntfs3",
+               "source": "/dev/nvme1n1p2",
+               "options": "rw,relatime,uid=1000,gid=1000,iocharset=utf8"
+            },
+            {
+               "target": "/mnt/pool",
+               "fstype": "btrfs",
+               "source": "/dev/nvme2n1p1",
+               "options": "rw,relatime,ssd,space_cache=v2,subvolid=257,subvol=/@pool",
+               "children": [
+                  {
+                     "target": "/mnt/pool/a",
+                     "fstype": "fuse.rclone",
+                     "source": ":union{aaaaa}:",
+                     "options": "rw,nosuid,nodev,relatime,user_id=0,group_id=0,allow_other"
+                  },
+                  {
+                     "target": "/mnt/pool/b",
+                     "fstype": "fuse.rclone",
+                     "source": ":union{aaaab}:",
+                     "options": "rw,nosuid,nodev,relatime,user_id=0,group_id=0,allow_other"
+                  }
+               ]
+            },
+            {
+               "target": "/var/lib/docker/rootfs/overlayfs/0000000000000000000000000000000000000000000000000000000000000000",
+               "fstype": "overlay",
+               "source": "overlay",
+               "options": "rw,relatime,lowerdir=/var/lib/containerd/snapshots/1/fs,upperdir=/var/lib/containerd/snapshots/2/fs,workdir=/var/lib/containerd/snapshots/2/work"
+            },
+            {
+               "target": "/var/lib/kubelet/pods/00000000-0000-4000-8000-000000009001/volumes/kubernetes.io~projected/kube-api-access-aaaa1",
+               "fstype": "tmpfs",
+               "source": "tmpfs",
+               "options": "rw,relatime,size=1048576k,inode64,noswap"
+            },
+            {
+               "target": "/var/lib/kubelet/pods/00000000-0000-4000-8000-000000009001/volumes/kubernetes.io~local-volume/pvc-00000000-0000-4000-9000-000000009101",
+               "fstype": "ext4",
+               "source": "/dev/nvme0n1p2",
+               "options": "rw,relatime"
+            },
+            {
+               "target": "/var/lib/kubelet/pods/00000000-0000-4000-8000-000000009001/volume-subpaths/config/app-a/0",
+               "fstype": "ext4",
+               "source": "/dev/nvme0n1p2",
+               "options": "rw,relatime"
+            },
+            {
+               "target": "/var/lib/kubelet/pods/00000000-0000-4000-8000-000000009001/volume-subpaths/config/exporter-a/1",
+               "fstype": "ext4",
+               "source": "/dev/nvme0n1p2",
+               "options": "rw,relatime"
+            },
+            {
+               "target": "/var/lib/kubelet/pods/00000000-0000-4000-8000-000000009002/volumes/kubernetes.io~projected/kube-api-access-aaaa2",
+               "fstype": "tmpfs",
+               "source": "tmpfs",
+               "options": "rw,relatime,size=1048576k,inode64,noswap"
+            },
+            {
+               "target": "/var/lib/kubelet/pods/00000000-0000-4000-8000-000000009002/volumes/kubernetes.io~local-volume/pvc-00000000-0000-4000-9000-000000009102",
+               "fstype": "ext4",
+               "source": "/dev/nvme0n1p2",
+               "options": "rw,relatime"
+            },
+            {
+               "target": "/var/lib/kubelet/pods/00000000-0000-4000-8000-000000009002/volume-subpaths/config/app-a/0",
+               "fstype": "ext4",
+               "source": "/dev/nvme0n1p2",
+               "options": "rw,relatime"
+            },
+            {
+               "target": "/var/lib/kubelet/pods/00000000-0000-4000-8000-000000009002/volume-subpaths/config/exporter-a/1",
+               "fstype": "ext4",
+               "source": "/dev/nvme0n1p2",
+               "options": "rw,relatime"
+            },
+            {
+               "target": "/var/lib/kubelet/pods/00000000-0000-4000-8000-000000009003/volumes/kubernetes.io~projected/kube-api-access-aaaa3",
+               "fstype": "tmpfs",
+               "source": "tmpfs",
+               "options": "rw,relatime,size=1048576k,inode64,noswap"
+            },
+            {
+               "target": "/var/lib/kubelet/pods/00000000-0000-4000-8000-000000009003/volumes/kubernetes.io~local-volume/pvc-00000000-0000-4000-9000-000000009103",
+               "fstype": "ext4",
+               "source": "/dev/nvme0n1p2",
+               "options": "rw,relatime"
+            },
+            {
+               "target": "/var/lib/kubelet/pods/00000000-0000-4000-8000-000000009003/volume-subpaths/config/app-a/0",
+               "fstype": "ext4",
+               "source": "/dev/nvme0n1p2",
+               "options": "rw,relatime"
+            },
+            {
+               "target": "/var/lib/kubelet/pods/00000000-0000-4000-8000-000000009003/volume-subpaths/config/exporter-a/1",
+               "fstype": "ext4",
+               "source": "/dev/nvme0n1p2",
+               "options": "rw,relatime"
+            }
+         ]
+      }
+   ]
+}

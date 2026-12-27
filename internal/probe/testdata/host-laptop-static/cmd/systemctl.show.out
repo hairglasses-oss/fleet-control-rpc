@@ -1,0 +1,15 @@
+Id=sleep.target
+LoadState=static
+UnitFileState=static
+
+Id=suspend.target
+LoadState=static
+UnitFileState=static
+
+Id=hibernate.target
+LoadState=static
+UnitFileState=static
+
+Id=hybrid-sleep.target
+LoadState=static
+UnitFileState=static

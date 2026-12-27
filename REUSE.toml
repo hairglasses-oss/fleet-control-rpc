@@ -1,0 +1,10 @@
+version = 1
+SPDX-PackageName = "fleet-control-rpc"
+SPDX-PackageSupplier = "Hairglasses Open Source <https://github.com/hairglasses-oss/fleet-control-rpc>"
+SPDX-PackageDownloadLocation = "https://github.com/hairglasses-oss/fleet-control-rpc"
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Hairglasses Open Source"
+SPDX-License-Identifier = "MIT"

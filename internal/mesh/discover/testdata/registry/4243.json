@@ -1,0 +1,12 @@
+{
+	"pid": 4243,
+	"name": "deadbeef",
+	"kind": "bg",
+	"entrypoint": "cli",
+	"status": "idle",
+	"sessionId": "00000000-0000-4000-8000-000000004243",
+	"procStart": "12346",
+	"peerProtocol": 1,
+	"spare": true,
+	"jobId": "deadbeef"
+}

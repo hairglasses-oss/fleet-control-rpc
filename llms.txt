@@ -1,0 +1,20 @@
+# fleet-control-rpc
+
+> Origin Cloudflare Access JWT verifier, ConnectRPC/gRPC h2c control-plane server (`cmd/fleet-controller`), and CLI (`cmd/fcp`) over `proto/fleet/v1`.
+
+## Entrypoints
+
+- `cmd/fleet-controller`: SQLite-backed HTTP/1.1 + h2c ConnectRPC/gRPC controller (`FCP_MULTIHOST=1`, `--restore-drill`, `--cf-access-*`, `--otel-endpoint`)
+- `cmd/fcp`: Control-plane CLI (`healthz`, `hosts`, `advise`, `sessions`, `placements`, `drain`, `run`) with HTTP/1.1, `--grpc` (h2c / HTTP/2), and `--cf-access-from-env`
+- `proto/fleet/v1/fleet.proto` & `gen/fleet/v1`: ConnectRPC + gRPC protobuf service definitions (`FleetService`)
+- `internal/controller/api`: Origin `Cf-Access-Jwt-Assertion` RS256/ES256 JWKS verifier, tailnet whois auth, placement API, and `/metrics`
+- `internal/controller/exclude`: Fail-closed static and registry-driven host exclusion engine
+- `internal/probe` & `internal/mesh`: Deterministic Linux host/network probes and tailnet peer relay/mailbox protocols
+
+## Verification
+
+```sh
+go vet ./... < /dev/null
+go test -race -count=1 ./... < /dev/null
+go build ./cmd/fleet-controller ./cmd/fcp < /dev/null
+```

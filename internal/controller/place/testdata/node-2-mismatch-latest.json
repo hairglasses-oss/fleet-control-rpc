@@ -1,0 +1,875 @@
+{
+	"counts": {
+		"info": 2,
+		"match": 40,
+		"mismatch": 65,
+		"unknown": 0
+	},
+	"digest": "sha256:68a932d8311b1afd9524792ff63ca4f046692a9bb0d678f92c5a214f204a8c61",
+	"exit": 1,
+	"host": "node-2",
+	"magicdns": "studio-host-2.example.invalid",
+	"probe_sha256": "23456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef01",
+	"repo_head": "89abcdef0123456789abcdef0123456789abcdef",
+	"rows": [
+		{
+			"have": "studio-host-2",
+			"id": "S0.identity.hostname",
+			"section": "S0 probe",
+			"source": "/proc/sys/kernel/hostname",
+			"status": "MATCH",
+			"want": "hostname studio-host-2"
+		},
+		{
+			"have": "euid=0",
+			"id": "S0.probe.root",
+			"section": "S0 probe",
+			"source": "id -u",
+			"status": "MATCH",
+			"want": "probe ran as root (euid=0)"
+		},
+		{
+			"have": "36/35 records, @@DONE seen",
+			"id": "S0.probe.complete",
+			"section": "S0 probe",
+			"source": "probe stream",
+			"status": "MATCH",
+			"want": "all 35 probes recorded and @@DONE"
+		},
+		{
+			"have": "degraded",
+			"id": "S0.system.running",
+			"section": "S0 probe",
+			"source": "systemctl is-system-running",
+			"status": "INFO",
+			"want": "informational: systemctl is-system-running"
+		},
+		{
+			"have": "observed value 1",
+			"id": "S1.check-01",
+			"section": "S1 checks",
+			"source": "check source 1",
+			"status": "MISMATCH",
+			"want": "expected value 1"
+		},
+		{
+			"have": "observed value 2",
+			"id": "S1.check-02",
+			"section": "S1 checks",
+			"source": "check source 2",
+			"status": "MISMATCH",
+			"want": "expected value 2"
+		},
+		{
+			"have": "observed value 3",
+			"id": "S1.check-03",
+			"section": "S1 checks",
+			"source": "check source 3",
+			"status": "MISMATCH",
+			"want": "expected value 3"
+		},
+		{
+			"have": "observed value 4",
+			"id": "S1.check-04",
+			"section": "S1 checks",
+			"source": "check source 4",
+			"status": "MISMATCH",
+			"want": "expected value 4"
+		},
+		{
+			"have": "observed value 5",
+			"id": "S1.check-05",
+			"section": "S1 checks",
+			"source": "check source 5",
+			"status": "MISMATCH",
+			"want": "expected value 5"
+		},
+		{
+			"have": "observed value 6",
+			"id": "S1.check-06",
+			"section": "S1 checks",
+			"source": "check source 6",
+			"status": "MISMATCH",
+			"want": "expected value 6"
+		},
+		{
+			"have": "observed value 7",
+			"id": "S1.check-07",
+			"section": "S1 checks",
+			"source": "check source 7",
+			"status": "MISMATCH",
+			"want": "expected value 7"
+		},
+		{
+			"have": "observed value 8",
+			"id": "S1.check-08",
+			"section": "S1 checks",
+			"source": "check source 8",
+			"status": "MISMATCH",
+			"want": "expected value 8"
+		},
+		{
+			"have": "observed value 9",
+			"id": "S1.check-09",
+			"section": "S1 checks",
+			"source": "check source 9",
+			"status": "MISMATCH",
+			"want": "expected value 9"
+		},
+		{
+			"have": "observed value 10",
+			"id": "S1.check-10",
+			"section": "S1 checks",
+			"source": "check source 10",
+			"status": "MISMATCH",
+			"want": "expected value 10"
+		},
+		{
+			"have": "observed value 11",
+			"id": "S1.check-11",
+			"section": "S1 checks",
+			"source": "check source 11",
+			"status": "MATCH",
+			"want": "expected value 11"
+		},
+		{
+			"have": "observed value 12",
+			"id": "S2.check-12",
+			"section": "S2 checks",
+			"source": "check source 12",
+			"status": "MISMATCH",
+			"want": "expected value 12"
+		},
+		{
+			"have": "observed value 13",
+			"id": "S2.check-13",
+			"section": "S2 checks",
+			"source": "check source 13",
+			"status": "MISMATCH",
+			"want": "expected value 13"
+		},
+		{
+			"have": "observed value 14",
+			"id": "S2.check-14",
+			"section": "S2 checks",
+			"source": "check source 14",
+			"status": "MISMATCH",
+			"want": "expected value 14"
+		},
+		{
+			"have": "observed value 15",
+			"id": "S2.check-15",
+			"section": "S2 checks",
+			"source": "check source 15",
+			"status": "MATCH",
+			"want": "expected value 15"
+		},
+		{
+			"have": "observed value 16",
+			"id": "S2.check-16",
+			"section": "S2 checks",
+			"source": "check source 16",
+			"status": "MISMATCH",
+			"want": "expected value 16"
+		},
+		{
+			"have": "observed value 17",
+			"id": "S2.check-17",
+			"section": "S2 checks",
+			"source": "check source 17",
+			"status": "MISMATCH",
+			"want": "expected value 17"
+		},
+		{
+			"have": "observed value 18",
+			"id": "S2.check-18",
+			"section": "S2 checks",
+			"source": "check source 18",
+			"status": "MISMATCH",
+			"want": "expected value 18"
+		},
+		{
+			"have": "observed value 19",
+			"id": "S2.check-19",
+			"section": "S2 checks",
+			"source": "check source 19",
+			"status": "MISMATCH",
+			"want": "expected value 19"
+		},
+		{
+			"have": "observed value 20",
+			"id": "S2.check-20",
+			"section": "S2 checks",
+			"source": "check source 20",
+			"status": "MISMATCH",
+			"want": "expected value 20"
+		},
+		{
+			"have": "observed value 21",
+			"id": "S3.check-21",
+			"section": "S3 checks",
+			"source": "check source 21",
+			"status": "MATCH",
+			"want": "expected value 21"
+		},
+		{
+			"have": "observed value 22",
+			"id": "S3.check-22",
+			"section": "S3 checks",
+			"source": "check source 22",
+			"status": "MATCH",
+			"want": "expected value 22"
+		},
+		{
+			"have": "observed value 23",
+			"id": "S3.check-23",
+			"section": "S3 checks",
+			"source": "check source 23",
+			"status": "MATCH",
+			"want": "expected value 23"
+		},
+		{
+			"have": "observed value 24",
+			"id": "S3.check-24",
+			"section": "S3 checks",
+			"source": "check source 24",
+			"status": "MATCH",
+			"want": "expected value 24"
+		},
+		{
+			"have": "observed value 25",
+			"id": "S3.check-25",
+			"section": "S3 checks",
+			"source": "check source 25",
+			"status": "MISMATCH",
+			"want": "expected value 25"
+		},
+		{
+			"have": "observed value 26",
+			"id": "S3.check-26",
+			"section": "S3 checks",
+			"source": "check source 26",
+			"status": "MISMATCH",
+			"want": "expected value 26"
+		},
+		{
+			"have": "observed value 27",
+			"id": "S3.check-27",
+			"section": "S3 checks",
+			"source": "check source 27",
+			"status": "MISMATCH",
+			"want": "expected value 27"
+		},
+		{
+			"have": "observed value 28",
+			"id": "S3.check-28",
+			"section": "S3 checks",
+			"source": "check source 28",
+			"status": "MATCH",
+			"want": "expected value 28"
+		},
+		{
+			"have": "observed value 29",
+			"id": "S3.check-29",
+			"section": "S3 checks",
+			"source": "check source 29",
+			"status": "MATCH",
+			"want": "expected value 29"
+		},
+		{
+			"have": "observed value 30",
+			"id": "S3.check-30",
+			"section": "S3 checks",
+			"source": "check source 30",
+			"status": "MISMATCH",
+			"want": "expected value 30"
+		},
+		{
+			"have": "observed value 31",
+			"id": "S3.check-31",
+			"section": "S3 checks",
+			"source": "check source 31",
+			"status": "MISMATCH",
+			"want": "expected value 31"
+		},
+		{
+			"have": "observed value 32",
+			"id": "S3.check-32",
+			"section": "S3 checks",
+			"source": "check source 32",
+			"status": "MISMATCH",
+			"want": "expected value 32"
+		},
+		{
+			"have": "observed value 33",
+			"id": "S3.check-33",
+			"section": "S3 checks",
+			"source": "check source 33",
+			"status": "MISMATCH",
+			"want": "expected value 33"
+		},
+		{
+			"have": "observed value 34",
+			"id": "S3.check-34",
+			"section": "S3 checks",
+			"source": "check source 34",
+			"status": "INFO",
+			"want": "expected value 34"
+		},
+		{
+			"have": "observed value 35",
+			"id": "S3.check-35",
+			"section": "S3 checks",
+			"source": "check source 35",
+			"status": "MATCH",
+			"want": "expected value 35"
+		},
+		{
+			"have": "observed value 36",
+			"id": "S3.check-36",
+			"section": "S3 checks",
+			"source": "check source 36",
+			"status": "MISMATCH",
+			"want": "expected value 36"
+		},
+		{
+			"have": "observed value 37",
+			"id": "S3.check-37",
+			"section": "S3 checks",
+			"source": "check source 37",
+			"status": "MATCH",
+			"want": "expected value 37"
+		},
+		{
+			"have": "observed value 38",
+			"id": "S3.check-38",
+			"section": "S3 checks",
+			"source": "check source 38",
+			"status": "MISMATCH",
+			"want": "expected value 38"
+		},
+		{
+			"have": "observed value 39",
+			"id": "S3.check-39",
+			"section": "S3 checks",
+			"source": "check source 39",
+			"status": "MISMATCH",
+			"want": "expected value 39"
+		},
+		{
+			"have": "observed value 40",
+			"id": "S3.check-40",
+			"section": "S3 checks",
+			"source": "check source 40",
+			"status": "MATCH",
+			"want": "expected value 40"
+		},
+		{
+			"have": "observed value 41",
+			"id": "S4.check-41",
+			"section": "S4 checks",
+			"source": "check source 41",
+			"status": "MATCH",
+			"want": "expected value 41"
+		},
+		{
+			"have": "observed value 42",
+			"id": "S4.check-42",
+			"section": "S4 checks",
+			"source": "check source 42",
+			"status": "MATCH",
+			"want": "expected value 42"
+		},
+		{
+			"have": "observed value 43",
+			"id": "S4.check-43",
+			"section": "S4 checks",
+			"source": "check source 43",
+			"status": "MATCH",
+			"want": "expected value 43"
+		},
+		{
+			"have": "observed value 44",
+			"id": "S4.check-44",
+			"section": "S4 checks",
+			"source": "check source 44",
+			"status": "MATCH",
+			"want": "expected value 44"
+		},
+		{
+			"have": "observed value 45",
+			"id": "S4.check-45",
+			"section": "S4 checks",
+			"source": "check source 45",
+			"status": "MATCH",
+			"want": "expected value 45"
+		},
+		{
+			"have": "observed value 46",
+			"id": "S4.check-46",
+			"section": "S4 checks",
+			"source": "check source 46",
+			"status": "MATCH",
+			"want": "expected value 46"
+		},
+		{
+			"have": "observed value 47",
+			"id": "S4.check-47",
+			"section": "S4 checks",
+			"source": "check source 47",
+			"status": "MATCH",
+			"want": "expected value 47"
+		},
+		{
+			"have": "observed value 48",
+			"id": "S4.check-48",
+			"section": "S4 checks",
+			"source": "check source 48",
+			"status": "MATCH",
+			"want": "expected value 48"
+		},
+		{
+			"have": "observed value 49",
+			"id": "S4.check-49",
+			"section": "S4 checks",
+			"source": "check source 49",
+			"status": "MISMATCH",
+			"want": "expected value 49"
+		},
+		{
+			"have": "observed value 50",
+			"id": "S4.check-50",
+			"section": "S4 checks",
+			"source": "check source 50",
+			"status": "MISMATCH",
+			"want": "expected value 50"
+		},
+		{
+			"have": "observed value 51",
+			"id": "S4.check-51",
+			"section": "S4 checks",
+			"source": "check source 51",
+			"status": "MATCH",
+			"want": "expected value 51"
+		},
+		{
+			"have": "observed value 52",
+			"id": "S4.check-52",
+			"section": "S4 checks",
+			"source": "check source 52",
+			"status": "MATCH",
+			"want": "expected value 52"
+		},
+		{
+			"have": "observed value 53",
+			"id": "S4.check-53",
+			"section": "S4 checks",
+			"source": "check source 53",
+			"status": "MATCH",
+			"want": "expected value 53"
+		},
+		{
+			"have": "observed value 54",
+			"id": "S4.check-54",
+			"section": "S4 checks",
+			"source": "check source 54",
+			"status": "MISMATCH",
+			"want": "expected value 54"
+		},
+		{
+			"have": "observed value 55",
+			"id": "S4.check-55",
+			"section": "S4 checks",
+			"source": "check source 55",
+			"status": "MISMATCH",
+			"want": "expected value 55"
+		},
+		{
+			"have": "observed value 56",
+			"id": "S4.check-56",
+			"section": "S4 checks",
+			"source": "check source 56",
+			"status": "MISMATCH",
+			"want": "expected value 56"
+		},
+		{
+			"have": "observed value 57",
+			"id": "S5.check-57",
+			"section": "S5 checks",
+			"source": "check source 57",
+			"status": "MATCH",
+			"want": "expected value 57"
+		},
+		{
+			"have": "observed value 58",
+			"id": "S5.check-58",
+			"section": "S5 checks",
+			"source": "check source 58",
+			"status": "MISMATCH",
+			"want": "expected value 58"
+		},
+		{
+			"have": "observed value 59",
+			"id": "S5.check-59",
+			"section": "S5 checks",
+			"source": "check source 59",
+			"status": "MATCH",
+			"want": "expected value 59"
+		},
+		{
+			"have": "observed value 60",
+			"id": "S5.check-60",
+			"section": "S5 checks",
+			"source": "check source 60",
+			"status": "MISMATCH",
+			"want": "expected value 60"
+		},
+		{
+			"have": "observed value 61",
+			"id": "S5.check-61",
+			"section": "S5 checks",
+			"source": "check source 61",
+			"status": "MATCH",
+			"want": "expected value 61"
+		},
+		{
+			"have": "observed value 62",
+			"id": "S5.check-62",
+			"section": "S5 checks",
+			"source": "check source 62",
+			"status": "MISMATCH",
+			"want": "expected value 62"
+		},
+		{
+			"have": "observed value 63",
+			"id": "S5.check-63",
+			"section": "S5 checks",
+			"source": "check source 63",
+			"status": "MISMATCH",
+			"want": "expected value 63"
+		},
+		{
+			"have": "observed value 64",
+			"id": "S6a.check-64",
+			"section": "S6a checks",
+			"source": "check source 64",
+			"status": "MISMATCH",
+			"want": "expected value 64"
+		},
+		{
+			"have": "observed value 65",
+			"id": "S6a.check-65",
+			"section": "S6a checks",
+			"source": "check source 65",
+			"status": "MISMATCH",
+			"want": "expected value 65"
+		},
+		{
+			"have": "observed value 66",
+			"id": "S6a.check-66",
+			"section": "S6a checks",
+			"source": "check source 66",
+			"status": "MISMATCH",
+			"want": "expected value 66"
+		},
+		{
+			"have": "observed value 67",
+			"id": "S6a.check-67",
+			"section": "S6a checks",
+			"source": "check source 67",
+			"status": "MISMATCH",
+			"want": "expected value 67"
+		},
+		{
+			"have": "observed value 68",
+			"id": "S6a.check-68",
+			"section": "S6a checks",
+			"source": "check source 68",
+			"status": "MISMATCH",
+			"want": "expected value 68"
+		},
+		{
+			"have": "observed value 69",
+			"id": "S6a.check-69",
+			"section": "S6a checks",
+			"source": "check source 69",
+			"status": "MATCH",
+			"want": "expected value 69"
+		},
+		{
+			"have": "observed value 70",
+			"id": "S6a.check-70",
+			"section": "S6a checks",
+			"source": "check source 70",
+			"status": "MISMATCH",
+			"want": "expected value 70"
+		},
+		{
+			"have": "observed value 71",
+			"id": "S6b.check-71",
+			"section": "S6b checks",
+			"source": "check source 71",
+			"status": "MATCH",
+			"want": "expected value 71"
+		},
+		{
+			"have": "observed value 72",
+			"id": "S6b.check-72",
+			"section": "S6b checks",
+			"source": "check source 72",
+			"status": "MISMATCH",
+			"want": "expected value 72"
+		},
+		{
+			"have": "observed value 73",
+			"id": "S6b.check-73",
+			"section": "S6b checks",
+			"source": "check source 73",
+			"status": "MATCH",
+			"want": "expected value 73"
+		},
+		{
+			"have": "observed value 74",
+			"id": "S6c.check-74",
+			"section": "S6c checks",
+			"source": "check source 74",
+			"status": "MATCH",
+			"want": "expected value 74"
+		},
+		{
+			"have": "observed value 75",
+			"id": "S6c.check-75",
+			"section": "S6c checks",
+			"source": "check source 75",
+			"status": "MISMATCH",
+			"want": "expected value 75"
+		},
+		{
+			"have": "observed value 76",
+			"id": "S6c.check-76",
+			"section": "S6c checks",
+			"source": "check source 76",
+			"status": "MISMATCH",
+			"want": "expected value 76"
+		},
+		{
+			"have": "observed value 77",
+			"id": "T1.check-77",
+			"section": "T1 checks",
+			"source": "check source 77",
+			"status": "MATCH",
+			"want": "expected value 77"
+		},
+		{
+			"have": "observed value 78",
+			"id": "T1.check-78",
+			"section": "T1 checks",
+			"source": "check source 78",
+			"status": "MISMATCH",
+			"want": "expected value 78"
+		},
+		{
+			"have": "observed value 79",
+			"id": "T2.check-79",
+			"section": "T2 checks",
+			"source": "check source 79",
+			"status": "MISMATCH",
+			"want": "expected value 79"
+		},
+		{
+			"have": "observed value 80",
+			"id": "T2.check-80",
+			"section": "T2 checks",
+			"source": "check source 80",
+			"status": "MISMATCH",
+			"want": "expected value 80"
+		},
+		{
+			"have": "observed value 81",
+			"id": "T2.check-81",
+			"section": "T2 checks",
+			"source": "check source 81",
+			"status": "MISMATCH",
+			"want": "expected value 81"
+		},
+		{
+			"have": "observed value 82",
+			"id": "T2.check-82",
+			"section": "T2 checks",
+			"source": "check source 82",
+			"status": "MISMATCH",
+			"want": "expected value 82"
+		},
+		{
+			"have": "observed value 83",
+			"id": "T2.check-83",
+			"section": "T2 checks",
+			"source": "check source 83",
+			"status": "MISMATCH",
+			"want": "expected value 83"
+		},
+		{
+			"have": "observed value 84",
+			"id": "T2.check-84",
+			"section": "T2 checks",
+			"source": "check source 84",
+			"status": "MISMATCH",
+			"want": "expected value 84"
+		},
+		{
+			"have": "observed value 85",
+			"id": "T2.check-85",
+			"section": "T2 checks",
+			"source": "check source 85",
+			"status": "MATCH",
+			"want": "expected value 85"
+		},
+		{
+			"have": "observed value 86",
+			"id": "T2.check-86",
+			"section": "T2 checks",
+			"source": "check source 86",
+			"status": "MATCH",
+			"want": "expected value 86"
+		},
+		{
+			"have": "observed value 87",
+			"id": "T3.check-87",
+			"section": "T3 checks",
+			"source": "check source 87",
+			"status": "MISMATCH",
+			"want": "expected value 87"
+		},
+		{
+			"have": "observed value 88",
+			"id": "T3.check-88",
+			"section": "T3 checks",
+			"source": "check source 88",
+			"status": "MISMATCH",
+			"want": "expected value 88"
+		},
+		{
+			"have": "observed value 89",
+			"id": "T3.check-89",
+			"section": "T3 checks",
+			"source": "check source 89",
+			"status": "MISMATCH",
+			"want": "expected value 89"
+		},
+		{
+			"have": "observed value 90",
+			"id": "T3.check-90",
+			"section": "T3 checks",
+			"source": "check source 90",
+			"status": "MISMATCH",
+			"want": "expected value 90"
+		},
+		{
+			"have": "observed value 91",
+			"id": "T3.check-91",
+			"section": "T3 checks",
+			"source": "check source 91",
+			"status": "MATCH",
+			"want": "expected value 91"
+		},
+		{
+			"have": "observed value 92",
+			"id": "T4.check-92",
+			"section": "T4 checks",
+			"source": "check source 92",
+			"status": "MATCH",
+			"want": "expected value 92"
+		},
+		{
+			"have": "observed value 93",
+			"id": "T4.check-93",
+			"section": "T4 checks",
+			"source": "check source 93",
+			"status": "MISMATCH",
+			"want": "expected value 93"
+		},
+		{
+			"have": "observed value 94",
+			"id": "T4.check-94",
+			"section": "T4 checks",
+			"source": "check source 94",
+			"status": "MISMATCH",
+			"want": "expected value 94"
+		},
+		{
+			"have": "observed value 95",
+			"id": "T5.check-95",
+			"section": "T5 checks",
+			"source": "check source 95",
+			"status": "MISMATCH",
+			"want": "expected value 95"
+		},
+		{
+			"have": "observed value 96",
+			"id": "T5.check-96",
+			"section": "T5 checks",
+			"source": "check source 96",
+			"status": "MISMATCH",
+			"want": "expected value 96"
+		},
+		{
+			"have": "observed value 97",
+			"id": "T5.check-97",
+			"section": "T5 checks",
+			"source": "check source 97",
+			"status": "MISMATCH",
+			"want": "expected value 97"
+		},
+		{
+			"have": "observed value 98",
+			"id": "T6a.check-98",
+			"section": "T6a checks",
+			"source": "check source 98",
+			"status": "MISMATCH",
+			"want": "expected value 98"
+		},
+		{
+			"have": "observed value 99",
+			"id": "T6a.check-99",
+			"section": "T6a checks",
+			"source": "check source 99",
+			"status": "MATCH",
+			"want": "expected value 99"
+		},
+		{
+			"have": "observed value 100",
+			"id": "T6a.check-100",
+			"section": "T6a checks",
+			"source": "check source 100",
+			"status": "MATCH",
+			"want": "expected value 100"
+		},
+		{
+			"have": "observed value 101",
+			"id": "T6b.check-101",
+			"section": "T6b checks",
+			"source": "check source 101",
+			"status": "MISMATCH",
+			"want": "expected value 101"
+		},
+		{
+			"have": "observed value 102",
+			"id": "T6b.check-102",
+			"section": "T6b checks",
+			"source": "check source 102",
+			"status": "MISMATCH",
+			"want": "expected value 102"
+		},
+		{
+			"have": "observed value 103",
+			"id": "T6c.check-103",
+			"section": "T6c checks",
+			"source": "check source 103",
+			"status": "MATCH",
+			"want": "expected value 103"
+		}
+	],
+	"schema": "fleet-host-verify/v1",
+	"verdict": "MISMATCH",
+	"verified_at": "2026-11-08T10:19:33Z"
+}

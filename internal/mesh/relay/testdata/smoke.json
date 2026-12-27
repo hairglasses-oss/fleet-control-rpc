@@ -1,0 +1,12 @@
+{
+	"host": "fixture",
+	"listen": "198.51.100.9:7420",
+	"peers": { "fixture": "198.51.100.9:7420" },
+	"allow_tags": ["tag:agent-host"],
+	"allow_nodes": ["fixture"],
+	"reply_dir": "/tmp/fleet-mesh-smoke",
+	"max_chars": 4000,
+	"dev_loopback": false,
+	"discover_every": "15s",
+	"fcp_url": ""
+}

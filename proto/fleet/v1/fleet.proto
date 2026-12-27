@@ -1,0 +1,88 @@
+syntax = "proto3";
+
+package fleet.v1;
+
+import "google/protobuf/struct.proto";
+
+option go_package = "github.com/hairglasses-oss/fleet-control-rpc/gen/fleet/v1;fleetv1";
+
+service FleetService {
+  rpc Healthz(HealthzRequest) returns (HealthzResponse);
+  rpc ListHosts(ListHostsRequest) returns (ListHostsResponse);
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+  rpc ListPlacements(ListPlacementsRequest) returns (ListPlacementsResponse);
+  rpc GetPlacement(GetPlacementRequest) returns (GetPlacementResponse);
+  rpc Run(RunRequest) returns (RunResponse);
+}
+
+message HealthzRequest {}
+
+message HealthzResponse {
+  bool ok = 1;
+  google.protobuf.Struct detail = 15;
+}
+
+message ListHostsRequest {}
+
+message Host {
+  string hid = 1;
+  string registry_name = 2;
+  string state = 3;
+  string liveness = 4;
+  bool excluded = 5;
+  repeated string tags = 6;
+  string heartbeat_at = 7;
+  string agent_version = 8;
+  google.protobuf.Struct detail = 15;
+}
+
+message ListHostsResponse {
+  string schema = 1;
+  string generated_at = 2;
+  repeated Host hosts = 3;
+}
+
+message HeartbeatRequest {
+  string hid = 1;
+  google.protobuf.Struct report = 2;
+}
+
+message HeartbeatResponse {
+  google.protobuf.Struct detail = 15;
+}
+
+message Placement {
+  string placement_id = 1;
+  string kind = 2;
+  string state = 3;
+  string hid = 4;
+  string reason = 5;
+  google.protobuf.Struct detail = 15;
+}
+
+message ListPlacementsRequest {
+  repeated string states = 1;
+  int32 limit = 2;
+}
+
+message ListPlacementsResponse {
+  string schema = 1;
+  repeated Placement placements = 2;
+}
+
+message GetPlacementRequest {
+  string placement_id = 1;
+}
+
+message GetPlacementResponse {
+  Placement placement = 1;
+}
+
+message RunRequest {
+  google.protobuf.Struct spec = 1;
+}
+
+message RunResponse {
+  int32 http_status = 1;
+  Placement placement = 2;
+}

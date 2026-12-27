@@ -1,0 +1,10 @@
+{
+	"schema": "fleet.juicefs-health.v1",
+	"host": "node-1",
+	"checked_at": "2026-11-08T11:59:30Z",
+	"mounted": true,
+	"write_test": { "ok": true, "latency_ms": 42 },
+	"quota_left_bytes": 53683945472,
+	"verdict": "OK",
+	"reason": "mounted and write test passed"
+}

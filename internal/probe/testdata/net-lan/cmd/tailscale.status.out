@@ -1,0 +1,10 @@
+{
+  "Version": "1.102.3",
+  "BackendState": "Running",
+  "Self": {"HostName": "studio-host", "DNSName": "studio-host.example.invalid.", "Online": true, "Relay": "sfo", "CurAddr": "", "PeerRelay": ""},
+  "Peer": {
+    "nodekey:REDACTED-a2": {"HostName": "studio-host-2", "DNSName": "studio-host-2.example.invalid.", "TailscaleIPs": ["198.51.100.69"], "Online": true, "Relay": "sfo", "CurAddr": "203.0.113.10:53834", "PeerRelay": ""},
+    "nodekey:REDACTED-workstation-alpha": {"HostName": "workstation-alpha", "DNSName": "workstation-alpha.example.invalid.", "TailscaleIPs": ["198.51.100.119"], "Online": true, "Relay": "sea", "CurAddr": "[fd00::5]:41641", "PeerRelay": ""},
+    "nodekey:REDACTED-other": {"HostName": "iphone", "DNSName": "iphone.example.invalid.", "TailscaleIPs": ["198.51.100.11"], "Online": true, "Relay": "sfo", "CurAddr": "", "PeerRelay": ""}
+  }
+}

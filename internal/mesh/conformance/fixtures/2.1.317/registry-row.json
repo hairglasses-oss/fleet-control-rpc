@@ -1,0 +1,15 @@
+{
+  "pid": 100001,
+  "sessionId": "00000000-0000-4000-8000-0000000000aa",
+  "name": "probe-receiver",
+  "nameSource": "user",
+  "messagingSocketPath": "/run/user/1000/cc-socks/100001.sock",
+  "procStart": "100000000",
+  "pidDomain": "placeholder",
+  "peerProtocol": 1,
+  "peerFeatures": ["notify_idle", "reply_across_default_dirs", "artifact_yield"],
+  "kind": "interactive",
+  "entrypoint": "cli",
+  "status": "idle",
+  "tmux": "placeholder"
+}
