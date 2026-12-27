@@ -136,14 +136,7 @@ Benchmarks cover the placement check and ranking (`internal/controller/place/pla
 go test -run '^$' -bench . -benchtime=1x ./internal/controller/place/ ./internal/controller/store/ < /dev/null
 ```
 
-`-benchtime=1x` only proves they run. One longer run on one host, with Go 1.27.5 on linux/amd64 and an AMD Ryzen AI Max+ 395 CPU, using `-bench '^(BenchmarkEligibleLimited|BenchmarkRenew)$' -benchtime=2s`:
-
-| Benchmark | Result |
-| --- | --- |
-| `BenchmarkEligibleLimited` (all checks for one eligible host) | 911 ns/op |
-| `BenchmarkRenew` (one heartbeat renewing one lease, one SQLite transaction on a temp-dir file) | 229,565 ns/op |
-
-The host was under heavy load while these ran (load average about 52 on 32 logical CPUs), and each figure is a single run with no repeat, so treat them as an order of magnitude and not a stable number.
+`-benchtime=1x` only proves they run. No figures are published here yet: the only longer run so far was on a host under heavy load, and a single noisy run is not a number worth quoting. Use `-benchtime=2s -count=5` on a quiet machine and compare runs with `benchstat`.
 
 Without `FCP_MULTIHOST=1` the controller exits `0` and serves nothing:
 
