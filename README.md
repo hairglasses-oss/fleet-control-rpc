@@ -103,6 +103,7 @@ I designed and maintain this controller as the scheduling layer under my own mul
 10. `docs/failure-modes.md`: each fault, what happens, which test shows it.
 11. `docs/threat-model.md`: actors, trust boundaries, what is not covered.
 12. `docs/RUNBOOK.md`: start, stop, back up, restore, and what to check when a placement is refused.
+13. `docs/release-verification.md`: what a release contains and how to check its build provenance and SBOM.
 
 ## How this was built
 
