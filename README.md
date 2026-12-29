@@ -18,7 +18,7 @@ I run Claude Code, Codex and Gemini CLI sessions unattended across several Linux
 
 ## Demo
 
-Checked on December 14, 2026 from a fresh checkout with Go 1.26, using the commands in [Run it locally](#run-it-locally): `healthz` returns `ok=true` and `hosts` prints exactly this table.
+Checked on December 28, 2026 from a fresh checkout with Go 1.27, using the commands in [Run it locally](#run-it-locally): `healthz` returns `ok=true` and `hosts` prints exactly this table.
 
 ```console
 $ fcp --url http://127.0.0.1:8080 --grpc hosts
@@ -206,7 +206,7 @@ Two separate lists govern excluded hosts. The mesh and relay list (`internal/hos
 
 ### Optional integrations outside this repo
 
-Some code paths shell out to tools, or read state files, from a separate harness that is not part of this repository. These are optional integrations with the owner's private tooling, and a stranger cannot install them. Each one is detected at run time, and the controller, `fcp` and the mesh tools work without them; the one limit is the last row, where a launch that holds `op://` references is refused without `hg-secret`. What happens when one is absent, read from its call site:
+Some code paths shell out to tools, or read state files, from a separate harness that is not part of this repository. These are optional integrations with the owner's private tooling, and a stranger cannot install them. Each one is detected at run time, and the controller, `fcp` and the mesh tools work without them; the one limit is the last row, where a launch that holds `op://` references is refused unless `hg-secret` or `op-sa` is ready. What happens when one is absent, read from its call site:
 
 | Tool or state | Used for | When absent |
 |---|---|---|
@@ -216,7 +216,7 @@ Some code paths shell out to tools, or read state files, from a separate harness
 | `agy-mesh-worker-bridge` | extra delivery of a mailbox message to a swarm worker | the message is still stored in the durable mailbox; the relay logs `worker_bridge_skipped` (or `worker_bridge_failed` when it runs and fails) |
 | `hg-codex-usage-gate.py` (`lib/` beside the launcher) | optional Codex quota canary in the host probe | the canary is not run and no reading is published, and the probe logs `codex_canary_skipped` once. The controller refuses a placement only when a host reports a canary of `fail`, so a missing reading does not block one (`internal/controller/place/tools.go:128-132`) |
 | `hg-psi` and `hg-alloc` state files (`~/.local/state`) | capacity ranking in `internal/mesh/collab` | no observed capacity or allocation mode for a host, and the first miss logs `capacity_state_unreadable`; ranking falls back to what it has, and spot hosts report `capacity_sample_missing` |
-| `hg-secret` | wrapping a launched command that needs secrets (`internal/agent`) | a launch whose environment holds `op://` references is refused before anything starts, with a reason, unless `hg-secret` (or `op-sa`) is ready on the host (`internal/agent/launch.go:434-442`); the wrapper is always put in front of such a command, so it never runs unwrapped |
+| `hg-secret` | wrapping a launched command that needs secrets (`internal/agent`) | a launch whose environment holds `op://` references is refused before anything starts, with a reason, unless `hg-secret` or `op-sa` is ready on the host (the check is at `internal/agent/launch.go:434-442`, which asks `internal/probe/opsa.go`: `hg-secret` counts when its secrets file is in place, otherwise `op-sa` with `op` and its token); the wrapper is always put in front of such a command, so it never runs unwrapped |
 
 ### License
 
